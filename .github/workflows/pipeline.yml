@@ -1,0 +1,26 @@
+name: Mon Premier Pipeline DevOps
+
+on: [push] # Se déclenche à chaque push
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest # GitHub te prête un serveur Linux gratuitement
+
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.9'
+
+      - name: Simuler des tests unitaires
+        run: |
+          echo "Lancement des tests..."
+          python app.py
+          echo "Tests réussis !"
+
+      - name: Simuler un Build Docker
+        run: |
+          echo "Ici, on pourrait faire un 'docker build' et l'envoyer sur un registre."
