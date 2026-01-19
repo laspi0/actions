@@ -1,1 +1,0 @@
-print("L'application tourne parfaitement !")
